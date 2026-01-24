@@ -4,20 +4,13 @@ import { Header } from '../components/Header';
 import './HomePage.css';
 
 
-export function HomePage() {
+export function HomePage( {cart}) {
   const [products, setproducts] = useState([])
-  const [cart, setCart] = useState([])
 
   useEffect(() => {
     axios.get('http://localhost:3000/api/products')
       .then((response) => {
         setproducts(response.data);
-      })
-
-
-    axios.get('http://localhost:3000/api/cart-items')
-      .then((response) => {
-        setCart(response.data);
       })
   }, []);
 
@@ -51,7 +44,7 @@ export function HomePage() {
                   </div>
 
                   <div className="product-price">
-                    ${product.priceCents / 100}
+                    ${(product.priceCents / 100).toFixed(2)}
                   </div>
 
                   <div className="product-quantity-container">
