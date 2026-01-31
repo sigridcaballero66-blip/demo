@@ -1,15 +1,15 @@
 import axios from 'axios';
 import dayjs from 'dayjs';
-import { formatMoney } from '../utils/money';
+import { formatMoney } from '../../utils/money';
 import { useState, useEffect, Fragment } from 'react';
-import { Header } from '../components/Header';
+import { Header } from '../../components/Header';
 import './OrdersPage.css';
 
 export function OrdersPage({ cart }) {
   const [orders, setOrders] = useState([]);
 
   useEffect(() => {
-    axios.get('/api/orders')
+    axios.get('/api/orders?expand=products')
       .then((response) => {
         setOrders(response.data);
       })
@@ -36,7 +36,7 @@ export function OrdersPage({ cart }) {
                     </div>
                     <div className="order-total">
                       <div className="order-header-label">Total:</div>
-                      <div>{order.totalCostCents}</div>
+                      <div>{formatMoney(order.totalCostCents)}</div>
                     </div>
                   </div>
 
