@@ -2,7 +2,7 @@ import { formatMoney } from "../../utils/money";
 import { useState } from "react";
 import axios from "axios";
 export function Product({product, loadCart}) {
-    const [quantity , setQuantity] = useState();
+    const [quantity , setQuantity] = useState(1);
     const addToCart = async () =>{
                             await axios.post('/api/cart-items', {
                                 productId: product.id,
