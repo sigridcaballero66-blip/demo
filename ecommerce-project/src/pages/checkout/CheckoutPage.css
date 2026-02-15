@@ -13,6 +13,9 @@
   margin-left: auto;
   margin-right: auto;
 }
+.quantity-label {
+  width: 50px;
+}
 
 .checkout-page .page-title {
   font-weight: 700;

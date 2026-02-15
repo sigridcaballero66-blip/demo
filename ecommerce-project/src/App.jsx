@@ -5,7 +5,9 @@ import { HomePage } from './pages/home/HomePage';
 import { CheckoutPage } from './pages/checkout/CheckoutPage';
 import { OrdersPage } from './pages/orders/OrdersPage';
 import './App.css'
+window.axios = axios;
 
+axios.post('/api/reset');
 function App() {
   const [cart, setCart] = useState([])
 
@@ -16,13 +18,14 @@ function App() {
   useEffect(() => {
     loadCart();
   }, []);
+
   return (
     <Routes>
       <Route index element={<HomePage cart={cart} loadCart={loadCart}/>} />
       <Route path="checkout" element={<CheckoutPage cart={cart} loadCart={loadCart}/>} />
-      <Route path="orders" element={<OrdersPage cart={cart} />} />
+      <Route path="orders" element={<OrdersPage cart={cart} loadCart={loadCart}/>} />
     </Routes>
-  )
+  )             
 }
 
 export default App
